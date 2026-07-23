@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evde Bayan Hizmetleri | Mobil Randevu</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome (İkonlar için) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --main-color: #e91e63; /* Canlı Pembe / Bordo Tonu */
+            --soft-bg: #fff5f8;
+            --dark-color: #2c3e50;
+            --whatsapp-color: #25D366;
+            --text-color: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 90px; /* Sabit WhatsApp butonu alanı */
+        }
+
+        /* Header / Üst Banner */
+        header {
+            background: linear-gradient(135deg, #ff6090, var(--main-color));
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px 50px 20px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.2);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Ana Konteyner */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Öne Çıkan Kart */
+        .intro-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: -30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .intro-card h2 {
+            color: var(--main-color);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .intro-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Hizmetler Listesi */
+        .services-title {
+            text-align: center;
+            margin: 25px 0 15px 0;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 15px 18px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            border-left: 4px solid var(--main-color);
+        }
+
+        .service-card i {
+            font-size: 1.5rem;
+            color: var(--main-color);
+            width: 30px;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            font-size: 1rem;
+            color: var(--dark-color);
+            margin-bottom: 2px;
+        }
+
+        .service-card p {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Güvenlik/Bilgi Rozeti */
+        .info-badge {
+            margin-top: 20px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #555;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        .info-badge i {
+            color: var(--main-color);
+            margin-right: 5px;
+        }
+
+        /* Sabit WhatsApp İletişim Butonu */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 440px;
+            background-color: var(--whatsapp-color);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: transform 0.2s ease;
+        }
+
+        .whatsapp-fixed:active {
+            transform: translateX(-50%) scale(0.97);
+        }
+
+        .whatsapp-fixed i {
+            font-size: 1.4rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Başlık -->
+    <header>
+        <h1>Evde Bayan Hizmetleri</h1>
+        <p>Kapınıza Geliyoruz, Konforunuzdan Ödün Vermeyin</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Kısa Açıklama -->
+        <div class="intro-card">
+            <h2>Konforlu & Profesyonel Hizmet</h2>
+            <p>Evinizin rahatlığında kişisel hizmetleri sunuyoruz. Detaylı bilgi ve randevu için iletişime geçebilirsiniz. 7/24 Anında Kapınızdayız </p>
+        </div>
+
+        <!-- Hizmet Başlıkları -->
+        <h2 class="services-title">Verdiğimiz Hizmetler</h2>
+        <div class="service-list">
+            
+            <div class="service-card">
+                <i class="fa-solid fa-house-chimney-user"></i>
+                <div>
+                    <h3>Evde Kişisel Bakım</h3>
+                    <p>Evinizin hijyenik ortamında ÖZEL hizmetleri.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-hands-holding-child"></i>
+                <div>
+                    <h3>Evde Destek Hizmetleri</h3>
+                    <p>Günlük ihtiyaçlarınızda profesyonel destek. :)</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-spa"></i>
+                <div>
+                    <h3>Masaj & Terapi</h3>
+                    <p>Günün yorgunluğunu kendi evinizde atabileceğiniz rahatlama seansları.</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h3>Esnek Çalışma Saatleri</h3>
+                    <p>Size en uygun gün ve saatte adresinizdeyiz.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Güvenlik Notu -->
+        <div class="info-badge">
+            <p><i class="fa-solid fa-shield-halved"></i> Hizmetlerimiz yalnızca BAY müşterilerimiz içindir.</p>
+        </div>
+
+        <footer>
+            <p>© Evde Bayan Hizmetleri - Tüm Hakları Saklıdır.</p>
+        </footer>
+
+    </div>
+
+    <!-- 05530835543 Numarası Entegre Edilmiş WhatsApp Butonu -->
+    <a href="https://wa.me/905530835543?text=Merhaba,%20evde%20bayan%20hizmetleriniz%20hakk%C4%B1nda%20bilgi%20ve%20randevu%20almak%20istiyorum." 
+       class="whatsapp-fixed" 
+       target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp İle İletişime Geç
+    </a>
+
+</body>
+</html>
